@@ -9,7 +9,7 @@ To add this repository to your Home Assistant instance:
 1. Navigate to **Settings** > **Add-ons** > **Add-on Store**.
 2. Click the **three dots** (top right) > **Repositories**.
 3. Add the following URL:  
-   `https://github.com`
+   `https://github.com/23Phantom08/ha_addons`
 4. Click **Add**, then refresh the store to see the new add-ons.
 
 ---
