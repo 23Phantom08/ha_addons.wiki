@@ -4,6 +4,17 @@ Welcome to the official documentation! This repository provides high-performance
 
 ---
 
+🔐 Important: MQTT Configuration
+Applies to all Add-ons below:
+To enable data transmission, you must enter your MQTT credentials in the Co
+nfiguration tab of each Add-on:
+MQTT Host: Usually core-mosquitto (for internal broker).
+MQTT Port: Default is 1883.
+MQTT User & Password: Use a valid Home Assistant User or your custom broker credentials.
+Note: Without correct MQTT settings, no sensors will appear in your dashboard!
+
+---
+
 ## 🛠️ General Installation
 Setting up this repository is quick and easy:
 1. Go to **Settings** > **Add-ons** > **Add-on Store**.
@@ -89,9 +100,3 @@ The following sensors are created and updated automatically:
 
 ## 🔧 Maintenance & Setup
 Even though it's Plug & Play, ensure your **MQTT Broker** is running.
-
-### 🔐 Zero-Configuration Auth
-The add-on automatically detects your internal [Mosquitto Broker](https://www.home-assistant.io) credentials. If you use an external broker, simply enter the details in the **Configuration** tab.
-
-### ⚠️ Pro-Tip: Hardware Access
-To ensure the add-on can read the **CPU Temperature** from the host hardware, please verify that **Protected Mode** is turned **OFF** in the Add-on Info tab.
