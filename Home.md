@@ -1,68 +1,97 @@
-# 🚀 23Phantom08 Home Assistant Add-ons Documentation
+# 🚀 23Phantom08 Home Assistant Add-ons
 
-Welcome to the official documentation for my Home Assistant Add-on collection. This repository provides specialized tools to bridge external service portals and system metrics into your Home Assistant via MQTT.
+Welcome to the official documentation! This repository provides high-performance, automated Add-ons to bridge external data and system metrics into your Home Assistant via MQTT.
 
 ---
 
 ## 🛠️ General Installation
-To add this repository to your Home Assistant instance:
-1. Navigate to **Settings** > **Add-ons** > **Add-on Store**.
+Setting up this repository is quick and easy:
+1. Go to **Settings** > **Add-ons** > **Add-on Store**.
 2. Click the **three dots** (top right) > **Repositories**.
-3. Add the following URL:  
-   `https://github.com/23Phantom08/ha_addons`
-4. Click **Add**, then refresh the store to see the new add-ons.
+3. Add this URL: `https://github.com/23Phantom08/ha_addons`
+4. Click **Add**, refresh your store, and look for the **23Phantom08** section.
 
 ---
 
 ## ⚡ 1. Digimeto Customer Portal
-Automates electricity data extraction from the Digimeto VDIS5 portal using Playwright.
+![Category: Energy](https://img.shields.io) ![Protocol: MQTT](https://img.shields.io)
 
-### Features:
-* **Automated SAML Login**: Handles complex SSO authentication automatically.
-* **MQTT Data Stream**: Publishes consumption, meter readings, and history.
-* **History Support**: Provides 7-day and 13-month historical data points.
+Automated electricity data extraction from the **Digimeto VDIS5** portal.
 
-### Configuration:
-- **Username/Password**: Your Digimeto portal login credentials.
-- **MQTT Host**: Usually `core-mosquitto`.
-- **Update Interval**: Set in seconds (default: 3600).
+### ✨ Key Features
+* **Full Automation**: Automated SAML/SSO login via Playwright.
+* **Rich Data**: Current consumption, meter readings, and long-term history.
+* **History Support**: Detailed 7-day and 13-month data points.
+
+### ⚙️ Configuration
+
+| Option | Description |
+| :--- | :--- |
+| `digimeto_username` | Your portal login email |
+| `digimeto_password` | Your portal password |
+| `update_interval` | Sync frequency in seconds (Default: 3600) |
 
 ---
 
 ## 💧 2. Minol Customer Portal
-Retrieves heating and water consumption data from the Minol web services and provides them as Home Assistant sensors.
+![Category: Energy](https://img.shields.io) ![Dashboard: Ready](https://img.shields.io)
 
-### Features:
-* **Energy Dashboard**: Fully compatible with the native HA Energy dashboard.
-* **Detailed Metrics**: Monitors hot water (WW) and heating (HK) consumption.
-* **Automatic Sync**: Periodically fetches the latest usage and billing data.
+Monitor your heating and water consumption directly from the **Minol** web services.
 
-### Configuration:
-- **Minol Login**: Use your official portal email and password.
-- **Billing Start Month**: Adjust to match your utility contract month.
+### ✨ Key Features
+* **Energy Dashboard**: Seamlessly integrates into the native HA Energy dashboard.
+* **Precise Metrics**: Tracks hot water (WW) and heating (HK) consumption.
+* **Auto-Discovery**: No manual YAML configuration needed for sensors.
+
+### ⚙️ Configuration
+
+| Option | Description |
+| :--- | :--- |
+| `minol_email` | Your Minol portal email |
+| `minol_password` | Your portal password |
+| `billing_start_month` | Your contract's billing start (1-12) |
+
+---
+# 🖥️ Home Assistant System Monitoring
+![Status: Plug & Play](https://img.shields.io) ![Performance: Ultra-Lightweight](https://img.shields.io)
+
+The ultimate "set and forget" background service for your Home Assistant host metrics.
+
+## 🚀 True Plug & Play Experience
+This add-on is designed to work out of the box. No manual configuration, no YAML editing, no hassle.
+
+1. **Install** the Add-on.
+2. **Start** the service.
+3. **Done.** All sensors appear automatically in Home Assistant.
 
 ---
 
-## 🖥️ 3. Home Assistant System Monitoring
-A lightweight monitor for tracking the vital signs of your Home Assistant host machine.
-
-### Features:
-* **CPU & RAM**: Tracks load, temperature, and memory usage.
-* **Storage**: Monitors disk health and available space.
-* **MQTT Discovery**: Automatically creates sensors in Home Assistant.
-
-### Configuration:
-- **Important**: This add-on requires **Privileged Mode** and **Full Access** to be enabled in the Info tab to access hardware sensors like CPU temperature.
+## ✨ Automated Features
+* **Auto-Discovery**: Uses MQTT Discovery to create all entities instantly.
+* **Smart Resource Management**: Runs with minimal impact (approx. **2% CPU** & **1% RAM**).
+* **Real-time Updates**: Pushes host vitals every 5 seconds (configurable).
 
 ---
 
-## 🔧 General Troubleshooting
+## 📊 Automated Entities
+The following sensors are created and updated automatically:
 
-### MQTT Authentication (Not Authorized)
-If you encounter "Not Authorized" errors:
-1. Create a dedicated **Local User** in Home Assistant (**Settings > People**).
-2. Ensure this user has a password and use these credentials in the Add-on Options.
-3. Restart the **Mosquitto Broker** if changes do not take effect immediately.
 
-### Data Not Appearing
-Use the [MQTT Explorer](http://mqtt-explorer.com) to verify if data is arriving at the broker. The default topics start with `homeassistant/sensor/` or the specific add-on prefix.
+| Entity | Description | Unit |
+| :--- | :--- | :--- |
+| **CPU Usage** | Current processor load | % |
+| **CPU Temp** | Real-time hardware temperature | °C |
+| **RAM Usage** | Physical memory consumption | % |
+| **Disk Usage** | Storage space utilization | % |
+| **Network In/Out** | Incoming and outgoing traffic | MB/s |
+
+---
+
+## 🔧 Maintenance & Setup
+Even though it's Plug & Play, ensure your **MQTT Broker** is running.
+
+### 🔐 Zero-Configuration Auth
+The add-on automatically detects your internal [Mosquitto Broker](https://www.home-assistant.io) credentials. If you use an external broker, simply enter the details in the **Configuration** tab.
+
+### ⚠️ Pro-Tip: Hardware Access
+To ensure the add-on can read the **CPU Temperature** from the host hardware, please verify that **Protected Mode** is turned **OFF** in the Add-on Info tab.
